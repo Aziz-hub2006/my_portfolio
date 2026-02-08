@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aziz Zerbo | Portfolio</title>
+  <link rel="stylesheet" href="moi.css">
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 class="title-animate"> <span>Portfolio</span> de Aziz </h1>
+    <p>
+      Je suis <strong>Lawadou Abdoul Aziz ZERBO </strong>, étudiant en classes
+      préparatoires d’ingénierie à l’École Polytechnique de Ouagadougou,
+      passionné par les sciences, la technologie et le développement.
+    </p>
+    <a href="#about" class="cta">Découvrir mon profil</a>
+  </div>
+</header>
+
+<section id="about">
+  <h2>À propos de moi</h2>
+  <div class="profile">
+    <img src="moi.JPG" alt="Photo Aziz Zerbo" class="photo">
+    <div class="box">
+      <h3>Qui suis-je ?</h3>
+      <p>
+        Étudiant rigoureux avec un excellent parcours académique, je vise une
+        carrière d’ingénieur. J’aime comprendre en profondeur, résoudre des
+        problèmes complexes et construire des solutions utiles.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Compétences</h2>
+  <div class="grid">
+    <div class="box"><h3>Programmation</h3><p>HTML, CSS, bases en Python</p></div>
+    <div class="box"><h3>Sciences</h3><p>Physique, mathématiques, raisonnement analytique</p></div>
+    <div class="box"><h3>Qualités</h3><p>Discipline, autonomie, persévérance</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Me contacter</h2>
+  <div class="grid">
+    <div class="box">
+      <h3>Coordonnées</h3>
+      <p>Email : <strong>zerboaziz750@gmail.com</strong></p>
+      <a href="mailto:zerboaziz750@gmail.com"> mon mail</a>
+      <p>WhatsApp : <strong> +226 69 88 06 45</strong></p>
+      <a href="https://wa.me/+22669880645"><strong>WhatsApp</strong></a>
+    </div>
+
+    <div class="box">
+      <h3>Envoyer un message</h3>
+      <form class="contact-form" onsubmit="sendMessage(event)">
+        <input type="text" id="name" placeholder="Votre nom" required />
+        <input type="email" id="email" placeholder="Votre email" required />
+        <textarea id="message" rows="5" placeholder="Votre message" required></textarea>
+        <button type="submit">Envoyer le message</button>
+        <p id="form-status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 – Aziz Zerbo</p>
+  <p>
+    <a href="https://github.com/">Aziz-hub2006</a> · <a href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </p>
+</footer>
+
+<script>
+  const title = document.querySelector('.title-animate');
+  const text = title.textContent;
+  title.textContent = '';
+
+  [...text].forEach((letter, i) => {
+    const span = document.createElement('span');
+    span.textContent = letter === ' ' ? '\u00A0' : letter;
+    span.style.animationDelay = `${i * 0.07}s`;
+    title.appendChild(span);
+  });
+</script>
+
+<script>
+  function sendMessage(e){
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+
+    const mailtoLink = `mailto:zerboaziz750@gmail.com?subject=Message de ${name}&body=Email : ${email}%0D%0A%0D%0A${message}`;
+    window.location.href = mailtoLink;
+
+    document.getElementById('form-status').textContent = "Votre messagerie va s'ouvrir pour envoyer le message.";
+  }
+</script>
+
+</body>
+</html>
